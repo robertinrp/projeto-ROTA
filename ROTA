@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROTA – Batalhão de Elite</title>
+
+<script src="/_sdk/element_sdk.js"></script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+html, body { height:100%; margin:0; overflow:hidden; }
+* { box-sizing:border-box; }
+
+:root {
+  --bg:#000000;
+  --surface:#1a1a1a;
+  --text:#ffffff;
+  --accent:#FFD000;
+  --secondary:#333333;
+}
+
+body {
+  font-family:'Montserrat', sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.font-heading {
+  font-family:'Bebas Neue','Anton',sans-serif;
+  letter-spacing:0.05em;
+}
+
+/* SLIDES */
+.slide {
+  display:none;
+  width:100%;
+  height:100%;
+  position:absolute;
+}
+
+.slide.active {
+  display:flex;
+  flex-direction:column;
+}
+
+/* NAV */
+.nav-bar {
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:#000;
+  border-top:2px solid var(--accent);
+  display:flex;
+  justify-content:space-between;
+  padding:10px 20px;
+}
+
+/* ELEMENTOS */
+.red-line {
+  width:60px;
+  height:4px;
+  background:var(--accent);
+}
+
+.red-line-long {
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,#FFD000,#ffffff20,transparent);
+}
+
+.card {
+  background:var(--surface);
+  border:1px solid #333;
+  padding:20px;
+}
+
+.card-accent {
+  border-left:4px solid var(--accent);
+}
+
+/* COVER GRID */
+.cover-grid {
+  position:absolute;
+  inset:0;
+  background-image:
+  linear-gradient(rgba(255,208,0,0.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,208,0,0.03) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+
+/* ANIMAÇÃO */
+.fade-up {
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp 0.6s forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity:1; transform:translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+<div class="cover-grid"></div>
+
+<div style="position:absolute;inset:0;
+background:radial-gradient(ellipse at 30% 40%, rgba(255,208,0,0.15) 0%, rgba(0,0,0,0.9) 70%);"></div>
+
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+
+<img src="https://i.postimg.cc/HkpXkQrN/images.png" width="140">
+
+<h1 class="font-heading fade-up" style="font-size:70px;">ROTA</h1>
+
+<div class="red-line"></div>
+
+<p style="color:#aaa;">RONDAS OSTENSIVAS TOBIAS DE AGUIAR</p>
+
+<p style="color:#777;">Batalhão de Choque • Polícia Militar</p>
+
+<div style="margin-top:20px;border:1px solid #444;padding:10px 30px;">
+<p style="color:#666;">Tenente Coronel</p>
+<p style="color:var(--accent);">Gael Duccipó</p>
+
+<p style="color:#666;">Major</p>
+<p style="color:var(--accent);">Roberto Fernando</p>
+</div>
+
+</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+<div style="padding:40px;max-width:900px;margin:auto;">
+
+<h2 class="font-heading">O que é a ROTA?</h2>
+<div class="red-line"></div>
+
+<div class="card card-accent">
+<p>
+A ROTA é uma unidade de elite da Polícia Militar do Estado de São Paulo, especializada em combate ao crime de alto risco.
+</p>
+</div>
+
+</div>
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+<button onclick="changeSlide(-1)">Anterior</button>
+<button onclick="changeSlide(1)" style="background:var(--accent);color:#000;">Próximo</button>
+</div>
+
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+
+function changeSlide(dir){
+  slides[current].classList.remove('active');
+  current += dir;
+
+  if(current < 0) current = 0;
+  if(current >= slides.length) current = slides.length -1;
+
+  slides[current].classList.add('active');
+}
+
+/* CONFIG CANVA */
+const defaultConfig = {
+  background_color:'#000000',
+  surface_color:'#1a1a1a',
+  text_color:'#ffffff',
+  accent_color:'#FFD000',
+  secondary_color:'#333333'
+};
+
+function applyConfig(config){
+  document.documentElement.style.setProperty('--bg', config.background_color);
+  document.documentElement.style.setProperty('--surface', config.surface_color);
+  document.documentElement.style.setProperty('--text', config.text_color);
+  document.documentElement.style.setProperty('--accent', config.accent_color);
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: applyConfig
+});
+
+lucide.createIcons();
+</script>
+
+</body>
+</html>
